@@ -77,6 +77,7 @@ import { QuickActionMenu } from './components/QuickActionMenu';
 import { initAnalyticsTracker, trackWorkspaceEvent } from './lib/analytics';
 import { isAiEnabled, setAiModeEnabled } from './lib/aiMode';
 import { useFirebase } from './contexts/FirebaseContext';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 
 const HUB_ICONS: Record<HubId, React.ComponentType<{ className?: string }>> = {
   overview: LayoutDashboard,
@@ -624,6 +625,7 @@ export default function App() {
         onAdvanceTick={handleAdvanceTick}
         onRefreshWorkspace={loadWorkspaceData}
       />
+      <SpeedInsights />
     </div>
   );
 }
